@@ -5,11 +5,8 @@ import { contacts } from '../contacts.js'
 
 const route = useRoute()
 const router = useRouter()
-
 const id = Number(route.params.id)
-const contact = contacts.value.find(c => c.id === id)
-
-const form = ref({ ...contact })
+const form = ref({ ...contacts.value.find(c => c.id === id) })
 
 function updateContact() {
   const index = contacts.value.findIndex(c => c.id === id)
@@ -19,23 +16,16 @@ function updateContact() {
 </script>
 
 <template>
-  <div v-if="contact">
-    <h2>Edit Contact</h2>
-    <form @submit.prevent="updateContact">
-      <label>First name</label>
-      <input v-model="form.firstName" type="text" required />
-
-      <label>Last name</label>
-      <input v-model="form.lastName" type="text" required />
-
-      <label>Email</label>
-      <input v-model="form.email" type="email" required />
-
-      <label>Phone</label>
-      <input v-model="form.phone" type="text" />
-
-      <button type="submit">Update Contact</button>
-    </form>
-  </div>
-  <p v-else>Contact not found.</p>
+  <h2>Edit Contact</h2>
+  <form @submit.prevent="updateContact">
+    <label>First name</label>
+    <input v-model="form.firstName" required />
+    <label>Last name</label>
+    <input v-model="form.lastName" required />
+    <label>Email</label>
+    <input v-model="form.email" type="email" required />
+    <label>Phone</label>
+    <input v-model="form.phone" />
+    <button type="submit">Update Contact</button>
+  </form>
 </template>
